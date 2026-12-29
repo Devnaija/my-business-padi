@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Business Padi — WhatsApp Sales Book &amp; Google Sheets Sync</title>
+  <meta
+    name="description"
+    content="Log sales in WhatsApp, save them automatically to Google Sheets, and pull revenue reports in seconds. No extra apps required."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="My Business Padi home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9A2.5 2.5 0 0 1 17.5 17H9l-4.2 3.3A.5.5 0 0 1 4 19.9V5.5Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M8.5 8.5h7M8.5 12h4.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </span>
+        <span class="brand-name">My Business Padi</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#commands">Commands</a>
+        <a href="#why-padi">Why Padi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#live-demo" class="btn btn-ghost">Try live demo</a>
+        <a href="#get-started" class="btn btn-primary">Connect WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Meta Cloud API &middot; Google Sheets Sync</span>
+          </div>
+
+          <h1 class="hero-title reveal" style="--delay: 70ms">
+            Your sales ledger, <br />
+            <em>living inside WhatsApp.</em>
+          </h1>
+
+          <p class="hero-sub reveal" style="--delay: 140ms">
+            Text a sale the way you&rsquo;d message a friend. My Business Padi
+            parses the item, quantity, price, payment method, and customer&mdash;then
+            writes it straight into your Google Sheet and answers revenue questions on demand.
+          </p>
+
+          <div class="hero-cta reveal" style="--delay: 210ms">
+            <a href="#get-started" class="btn btn-primary btn-lg">
+              <span>Start logging sales</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#live-demo" class="btn btn-outline btn-lg">Watch it sync</a>
+          </div>
+
+          <dl class="hero-metrics reveal" style="--delay: 280ms">
+            <div>
+              <dt>Sync speed</dt>
+              <dd>&lt; 1.2s to Sheet</dd>
+            </div>
+            <div>
+              <dt>Columns tracked</dt>
+              <dd>10 structured fields</dd>
+            </div>
+            <div>
+              <dt>App downloads</dt>
+              <dd>Zero &mdash; just WhatsApp</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Simulator -->
+        <div class="simulator-wrap reveal" id="live-demo" style="--delay: 160ms">
+          <div class="simulator-card">
+            <div class="sim-header">
+              <div class="sim-tabs" role="tablist" aria-label="Simulator view">
+                <span class="sim-badge">Interactive Sandbox</span>
+                <span class="sim-hint">Click a prompt or type below</span>
+              </div>
+              <div class="sim-total-pill">
+                <span>Today&rsquo;s Sheet Total:</span>
+                <strong id="simTotalAmount">$215.00</strong>
+              </div>
+            </div>
+
+            <div class="sim-split">
+              <!-- WhatsApp Pane -->
+              <div class="wa-pane">
+                <div class="wa-topbar">
+                  <div class="wa-avatar">BP</div>
+                  <div>
+                    <div class="wa-title">Business Padi</div>
+                    <div class="wa-status" id="waStatus">online</div>
+                  </div>
+                </div>
+
+                <div class="wa-messages" id="waMessages" aria-live="polite">
+                  <div class="msg msg-in">
+                    <p>Hey! Text a sale like <code>sale 2 sneakers $120</code> or ask <code>today</code> anytime.</p>
+                    <span class="msg-time">09:12 AM</span>
+                  </div>
+                  <div class="msg msg-out">
+                    <p>Sold 2 hoodies to Mike for $90 via Zelle</p>
+                    <span class="msg-time">09:14 AM</span>
+                  </div>
+                  <div class="msg msg-in">
+                    <p>
+                      <strong>Sale Saved to Google Sheets</strong><br />
+                      &bull; Item: <strong>Hoodies</strong><br />
+                      &bull; Qty: <strong>2</strong> @ $45.00<br />
+                      &bull; Total: <strong>$90.00</strong><br />
+                      &bull; Payment: Zelle &middot; Customer: Mike
+                    </p>
+                    <span class="msg-time">09:14 AM</span>
+                  </div>
+                </div>
+
+                <div class="wa-quick-prompts" aria-label="Sample messages">
+                  <button type="button" class="chip" data-msg="sale 3 Espresso @ $5 via Card to Sarah">
+                    + sale 3 Espresso @ $5
+                  </button>
+                  <button type="button" class="chip" data-msg="Sold 1 tote bag to Maya for $35 cash">
+                    + Natural language sale
+                  </button>
+                  <button type="button" class="chip" data-msg="today">
+                    ? today
+                  </button>
+                </div>
+
+                <form class="wa-input-bar" id="simForm">
+                  <input
+                    type="text"
+                    id="simInput"
+                    placeholder="Type a sale or command (e.g. sale 2 caps $40)..."
+                    autocomplete="off"
+                    aria-label="Test WhatsApp message"
+                  />
+                  <button type="submit" class="wa-send-btn" aria-label="Send message">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path d="M4 12 20 4l-4 16-4.5-5.5L4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </form>
+              </div>
+
+              <!-- Google Sheet Pane -->
+              <div class="sheet-pane">
+                <div class="sheet-topbar">
+                  <div class="sheet-doc-title">
+                    <span class="sheet-icon" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                        <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.4" />
+                        <path d="M2 6h12M6 6v8" stroke="currentColor" stroke-width="1.4" />
+                      </svg>
+                    </span>
+                    <span>Sales &mdash; Google Sheets</span>
+                  </div>
+                  <span class="sheet-sync-pill" id="sheetSyncState">Synced</span>
+                </div>
+
+                <div class="sheet-table-wrap">
+                  <table class="sheet-table">
+                    <thead>
+                      <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th>Customer</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sheetBody">
+                      <tr>
+                        <td>Sneakers</td>
+                        <td class="mono">1</td>
+                        <td class="mono">$125.00</td>
+                        <td><span class="pill">Card</span></td>
+                        <td>Walk-in</td>
+                      </tr>
+                      <tr>
+                        <td>Hoodies</td>
+                        <td class="mono">2</td>
+                        <td class="mono">$90.00</td>
+                        <td><span class="pill">Zelle</span></td>
+                        <td>Mike</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">How it works</span>
+          <h2>Three steps from chat to clean books.</h2>
+          <p>Built for busy shop owners and solo operators who live in WhatsApp, not spreadsheets.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal" style="--delay: 40ms">
+            <span class="step-num">01</span>
+            <h3>Send a quick message</h3>
+            <p>
+              Use a crisp shorthand like <code>sale 2 sneakers $120</code> or type naturally:
+              <em>&ldquo;Sold 2 hoodies to Mike for $90 via Zelle&rdquo;</em>.
+            </p>
+          </article>
+
+          <article class="step-card reveal" style="--delay: 110ms">
+            <span class="step-num">02</span>
+            <h3>Auto-saved to your Sheet</h3>
+            <p>
+              FastAPI parses the item, quantity, unit price, payment method, and customer, then appends
+              a clean timestamped row to your Google Sheet.
+            </p>
+          </article>
+
+          <article class="step-card reveal" style="--delay: 180ms">
+            <span class="step-num">03</span>
+            <h3>Pull answers anytime</h3>
+            <p>
+              Text <code>today</code>, <code>week</code>, <code>month</code>, or <code>search mike</code>
+              to get instant revenue totals, top items, and payment breakdowns.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commands & Natural Language -->
+    <section class="section section-tinted" id="commands">
+      <div class="container commands-layout">
+        <div class="commands-intro reveal">
+          <span class="section-tag">Commands &amp; AI</span>
+          <h2>Fast shortcuts when you&rsquo;re rushing. Natural language when you&rsquo;re not.</h2>
+          <p>
+            Deterministic command parsing handles structured entries in milliseconds with zero API cost.
+            If you write a casual sentence, Gemini AI steps in seamlessly.
+          </p>
+
+          <div class="tab-switcher" role="tablist" aria-label="Input mode">
+            <button type="button" class="tab-btn active" data-tab="log" role="tab" aria-selected="true">
+              Logging sales
+            </button>
+            <button type="button" class="tab-btn" data-tab="query" role="tab" aria-selected="false">
+              Retrieving data
+            </button>
+          </div>
+        </div>
+
+        <div class="commands-panel reveal" style="--delay: 100ms">
+          <div class="cmd-list active" id="tab-log">
+            <div class="cmd-row">
+              <code>sale 2 sneakers $120</code>
+              <span>Logs 2 Sneakers at $60 each ($120 total)</span>
+            </div>
+            <div class="cmd-row">
+              <code>sale 3 hoodies @ $45 via zelle to Mike</code>
+              <span>Computes $135 total with payment &amp; customer</span>
+            </div>
+            <div class="cmd-row">
+              <code>sale Espresso | 4 | @5 | Card | Sarah</code>
+              <span>Pipe-delimited format for multi-field precision</span>
+            </div>
+            <div class="cmd-row">
+              <code>&ldquo;Just sold 2 caps to David for $50 cash&rdquo;</code>
+              <span>AI-parsed natural language fallback</span>
+            </div>
+          </div>
+
+          <div class="cmd-list" id="tab-query">
+            <div class="cmd-row">
+              <code>today</code>
+              <span>Today&rsquo;s transactions, units sold, revenue &amp; top items</span>
+            </div>
+            <div class="cmd-row">
+              <code>week</code> / <code>month</code> / <code>all</code>
+              <span>Period summaries with payment method breakdown</span>
+            </div>
+            <div class="cmd-row">
+              <code>search sneakers</code>
+              <span>Filters matching items, customers, or notes</span>
+            </div>
+            <div class="cmd-row">
+              <code>undo</code>
+              <span>Removes the last logged entry if you made a typo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Padi (Asymmetric Editorial Grid) -->
+    <section class="section" id="why-padi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Built for ownership</span>
+          <h2>Your numbers stay in your own Google Drive.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal">
+            <div class="bento-label">Direct Ownership</div>
+            <h3>No proprietary lock-in. Just a real spreadsheet.</h3>
+            <p>
+              Every sale lands in a standard Google Sheet you own and control. Export to CSV, share with
+              your accountant, or build pivot tables&mdash;whenever you want.
+            </p>
+            <div class="columns-strip" aria-label="Tracked Google Sheet columns">
+              <span>Date</span>
+              <span>Time</span>
+              <span>Item</span>
+              <span>Quantity</span>
+              <span>Unit Price</span>
+              <span>Total</span>
+              <span>Payment Method</span>
+              <span>Customer</span>
+              <span>Notes</span>
+              <span>Logged By</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal" style="--delay: 80ms">
+            <div class="bento-label">Security</div>
+            <h3>Verified webhooks &amp; allowlists.</h3>
+            <p>
+              Requests are verified against Meta&rsquo;s <code>X-Hub-Signature-256</code> HMAC header, with
+              optional phone-number allowlists so only authorized staff can log or query sales.
+            </p>
+          </article>
+
+          <article class="bento-card reveal" style="--delay: 140ms">
+            <div class="bento-label">Reliability</div>
+            <h3>Instant replies, zero lag.</h3>
+            <p>
+              Messages are acknowledged immediately and processed asynchronously so Meta never retries or
+              drops an entry during peak hours.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section" id="get-started">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <span class="section-tag">Ready to launch</span>
+            <h2>Start tracking every sale from your pocket.</h2>
+            <p>
+              Connect your Meta WhatsApp Cloud API number and Google Sheet in minutes, or test the
+              interactive sandbox above right now.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href="#live-demo" class="btn btn-primary btn-lg">Test the live demo</a>
+            <a href="/docs" class="btn btn-outline btn-lg">View API docs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">My Business Padi</span>
+        <span class="footer-note">WhatsApp-first sales bookkeeping for modern businesses.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#commands">Commands</a>
+        <a href="/health">System Health</a>
+        <a href="/docs">API Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
