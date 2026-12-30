@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     google_sheet_id: str = ""
     google_worksheet_name: str = "Sales"
     google_service_account_file: str = "service_account.json"
+    google_service_account_json: str = ""
 
     # Gemini AI (natural language fallback)
     gemini_api_key: str = ""

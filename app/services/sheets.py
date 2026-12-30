@@ -1,5 +1,6 @@
 from collections import defaultdict
 from datetime import datetime, timedelta
+import json
 import logging
 from typing import Optional
 from zoneinfo import ZoneInfo
@@ -58,10 +59,17 @@ class SheetsService:
         if not self.settings.google_sheet_id:
             raise ValueError("GOOGLE_SHEET_ID is not configured in .env")
 
-        creds = Credentials.from_service_account_file(
-            self.settings.google_service_account_file,
-            scopes=SCOPES,
-        )
+        if self.settings.google_service_account_json.strip():
+            service_account_info = json.loads(self.settings.google_service_account_json)
+            creds = Credentials.from_service_account_info(
+                service_account_info,
+                scopes=SCOPES,
+            )
+        else:
+            creds = Credentials.from_service_account_file(
+                self.settings.google_service_account_file,
+                scopes=SCOPES,
+            )
         client = gspread.authorize(creds)
         spreadsheet = client.open_by_key(self.settings.google_sheet_id)
 
